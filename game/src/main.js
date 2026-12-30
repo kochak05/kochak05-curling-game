@@ -80,7 +80,7 @@ function startMatch() {
   state.hammer = "gold";
   state.banner = null;
   startEnd();
-  say("End 1 — kamu lempar duluan, Bang Es pegang hammer.",
+  say("End 1 — giliranmu lempar duluan, Bang Es pegang hammer.",
     "Pilih DRAW, GUARD, atau HIT, lalu atur bidikan dan tenaga.");
 }
 
@@ -277,7 +277,9 @@ canvas.addEventListener("pointerdown", (event) => {
     state.endNo++;
     startEnd();
     say(`End ${state.endNo} dimulai. Hammer: ${TEAMS[state.hammer].name}.`,
-      state.turnTeam === "red" ? "Kamu lempar duluan." : "Bang Es lempar duluan.");
+      state.turnTeam === "red"
+        ? "Giliranmu lempar duluan."
+        : "Bang Es lempar duluan.");
   } else if (state.screen === "aim") {
     if (inButton(p, BUTTONS.callDraw)) { sound.click(); applyCall("draw"); }
     else if (inButton(p, BUTTONS.callGuard)) { sound.click(); applyCall("guard"); }
